@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Pricing</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#eef2ff;margin:0;padding:20px;text-align:center}
+h1{font-size:28px}
+.toggle-box{margin:20px}
+.switch{position:relative;display:inline-block;width:60px;height:30px;vertical-align:middle;margin:0 10px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#6366f1;border-radius:30px;transition:.4s}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.4s}
+input:checked + .slider:before{transform:translateX(30px)}
+.save{color:green;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:950px;margin:30px auto}
+.card{background:white;padding:30px 20px;border-radius:16px;position:relative;box-shadow:0 4px 15px rgba(0,0,0,.1);transition:transform .3s, box-shadow .3s}
+.card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 15px 30px rgba(0,0,0,.2)}
+.popular{border:3px solid #6366f1}
+.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:white;padding:5px 15px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.ribbon.blue{background:#6366f1}
+.price{font-size:38px;font-weight:bold;margin:10px 0}
+.price span{font-size:16px;color:#666}
+ul{list-style:none;padding:0;text-align:left;line-height:2}
+button{background:#6366f1;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-size:16px;cursor:pointer;transition:.3s}
+button:hover{background:#4338ca;transform:scale(1.05)}
+@media(max-width:750px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Choose Your Plan 💎</h1>
+<p>Simple pricing for everyone</p>
+
+<div class="toggle-box">
+<b>Monthly</b>
+<label class="switch"><input type="checkbox" id="billing" onchange="togglePrice()"><span class="slider"></span></label>
+<b>Yearly</b> <span class="save">Save 20%</span>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Starter</h2>
+    <div class="price">$<span id="p1">19</span><span>/mo</span></div>
+    <p id="b1">Billed Monthly</p>
+    <ul><li>✅ 5 Projects</li><li>✅ 10GB Storage</li><li>✅ Basic Support</li><li>❌ Custom Domain</li></ul>
+    <button>Start Free</button>
+  </div>
+
+  <div class="card popular">
+    <div class="ribbon">⭐ POPULAR</div>
+    <h2>Pro</h2>
+    <div class="price">$<span id="p2">49</span><span>/mo</span></div>
+    <p id="b2">Billed Monthly</p>
+    <ul><li>✅ Unlimited Projects</li><li>✅ 100GB Storage</li><li>✅ Priority Support</li><li>✅ Custom Domain</li></ul>
+    <button>Go Pro</button>
+  </div>
+
+  <div class="card">
+    <div class="ribbon blue">🏆 BEST VALUE</div>
+    <h2>Enterprise</h2>
+    <div class="price">$<span id="p3">99</span><span>/mo</span></div>
+    <p id="b3">Billed Monthly</p>
+    <ul><li>✅ Everything in Pro</li><li>✅ 1TB Storage</li><li>✅ 24/7 Support</li><li>✅ Dedicated Manager</li></ul>
+    <button>Contact Us</button>
+  </div>
+</div>
+
+<script>
+function togglePrice(){
+  let yearly = document.getElementById("billing").checked;
+  document.getElementById("p1").innerText = yearly ? "15" : "19";
+  document.getElementById("p2").innerText = yearly ? "39" : "49";
+  document.getElementById("p3").innerText = yearly ? "79" : "99";
+  let txt = yearly ? "Billed Yearly" : "Billed Monthly";
+  document.getElementById("b1").innerText = txt;
+  document.getElementById("b2").innerText = txt;
+  document.getElementById("b3").innerText = txt;
+}
+</script>
+</body>
+</html>
